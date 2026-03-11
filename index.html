@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith | Digital Creator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #0a0a0a; color: #ededed; overflow-x: hidden; }
+
+        /* Modern Sidebar Navigation */
+        nav {
+            position: fixed;
+            left: 0; top: 0; bottom: 0;
+            width: 80px;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #333;
+            z-index: 100;
+        }
+        .nav-item {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            margin: 20px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #666;
+            transition: 0.3s;
+        }
+        .nav-item:hover { color: #00ffcc; }
+
+        /* Layout Structure */
+        section {
+            display: none;
+            height: 100vh;
+            padding-left: 120px;
+            padding-right: 40px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-direction: column;
+        }
+        section.active { display: flex; animation: fadeIn 0.8s ease; }
+
+        h1 { font-size: 5rem; font-weight: 200; line-height: 1; margin-bottom: 20px; }
+        .accent { color: #00ffcc; font-weight: 800; }
+        
+        .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; max-width: 900px; }
+        .work-item { border: 1px solid #333; padding: 40px; transition: 0.3s; cursor: crosshair; }
+        .work-item:hover { border-color: #00ffcc; background: #161616; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-item" onclick="view('home')">OVERVIEW</div>
+        <div class="nav-item" onclick="view('work')">WORK</div>
+        <div class="nav-item" onclick="view('contact')">CONTACT</div>
+    </nav>
+
+    <section id="home" class="active">
+        <h1>DESIGNING<br><span class="accent">FUTURE.</span></h1>
+        <p style="color: #888; max-width: 500px;">Crafting high-end digital experiences with a focus on brutalist minimalism and speed.</p>
+    </section>
+
+    <section id="work">
+        <h2 style="margin-bottom: 30px; font-size: 2rem;">Selected Projects</h2>
+        <div class="work-grid">
+            <div class="work-item"><h3>01 / Ether</h3><p>Blockchain visualizer.</p></div>
+            <div class="work-item"><h3>02 / Nocturne</h3><p>Audio processing app.</p></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h1>SAY <span class="accent">HELLO.</span></h1>
+        <p>hello@zenith.design</p>
+    </section>
+
+    <script>
+        function view(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+    </script>
+</body>
+</html>
